@@ -1,0 +1,30 @@
+name: Check and package extension
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npm test
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:browser
+      - name: Package ready-to-load extension
+        run: |
+          cp INSTALL.txt dist/INSTALL.txt
+          cd dist
+          zip -r ../Smart-Form-Filler.zip .
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Smart-Form-Filler
+          path: Smart-Form-Filler.zip

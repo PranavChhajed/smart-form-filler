@@ -1,0 +1,47 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Smart Form Filler · Test forms</title><style>body{font:16px system-ui;margin:35px auto;max-width:900px;color:#243247;padding:0 24px}h1{font-size:30px}h2{margin-top:0}section{border:1px solid #d9e1ef;border-radius:10px;margin:22px 0;padding:24px}label{display:block;margin:12px 0}input:not([type=checkbox]):not([type=radio]),select,textarea{display:block;width:90%;padding:8px;border:1px solid #a6b5cc;border-radius:5px}fieldset{margin:20px 0;border:1px solid #d9e1ef}button{padding:10px 16px}p{color:#53657e}input:read-only{background:#eee}</style></head><body>
+<h1>A form for every edge case.</h1><p>Use fictional details in your extension profile. This page stays local and never sends a form.</p>
+<form id="application"><section><h2>Standard details</h2>
+<label>Full Name<input id="full" autocomplete="name"></label>
+<label>Enter your email<input id="email" type="email" name="user_email"></label>
+<label>Phone Number<input id="phone" type="tel"></label>
+<label>College Name<input id="college"></label>
+<label>Address line 1<input id="address" autocomplete="address-line1"></label>
+<label>Address line 2<input id="address2" name="address_line_2"></label>
+<input id="city" aria-label="City" placeholder="Your city">
+<span id="state-description">State / Province</span><input id="state" aria-labelledby="state-description">
+<label>Postal code<input id="postal" name="pin_code"></label>
+<label>Date of birth<input id="dob" type="date"></label>
+<label>Country<select id="country"><option value="">Choose a country</option><option value="IN">India (+91)</option><option value="US">United States</option><option value="GB">United Kingdom</option></select></label>
+<label>Skills<textarea id="skills"></textarea></label>
+<fieldset><legend>Gender</legend><label><input type="radio" name="gender" value="M">Male</label><label><input type="radio" name="gender" value="F">Female</label><label><input type="radio" name="gender" value="other">Other</label></fieldset>
+<label><input type="checkbox" id="vegetarian">Vegetarian meals</label>
+</section><section><h2>Review needed</h2>
+<label>University Registration ID<input id="registration"></label>
+<label>Year<input id="year"></label>
+<label>Location<input id="location"></label>
+<label>Department<input id="department"></label>
+<label>Email Address<input id="prefilled" type="email" value="already@example.test"></label>
+<label>Email Address<input id="duplicate" type="email"></label>
+<fieldset><legend>Emergency contact</legend><label>Full Name<input id="emergency-name"></label><label>Email address<input type="email" id="emergency-email"></label></fieldset>
+<label>Unknown control<input id="unknown"></label>
+</section><section><h2>Protected controls</h2>
+<label>Password<input type="password" id="password"></label>
+<label>OTP<input id="otp" autocomplete="one-time-code"></label>
+<label>CAPTCHA<input id="captcha"></label>
+<label>Credit card number<input id="payment" autocomplete="cc-number"></label>
+<label>Cardholder name<input id="cardholder" autocomplete="cc-name"></label>
+<label>Expiration<input id="expiry" autocomplete="cc-exp"></label>
+<label>Resume upload<input type="file" id="file"></label>
+<label>Email disabled<input disabled type="email" id="disabled"></label>
+<label>Read-only email<input readonly type="email" id="readonly" value="readonly@example.test"></label>
+<input type="hidden" id="hidden" name="email"><input id="invisible" style="display:none" name="email">
+<div style="opacity:0"><label>Email<input id="transparent" type="email"></label></div>
+<input id="unlabelled-cc" autocomplete="cc-number"><label><input type="checkbox" id="email-consent">Please send me emails</label>
+<label><input type="checkbox" id="terms">I accept the terms and privacy policy</label>
+<label><input type="checkbox" id="marketing">Send me marketing updates</label>
+<label><input type="checkbox" id="declaration">I declare these details are correct</label>
+<fieldset><legend>Marketing consent</legend><label><input type="checkbox" id="context-consent">Yes</label></fieldset>
+</section><section><h2>Modern forms</h2>
+<label>Email address (controlled)<input type="email" id="controlled"></label><p id="controlled-state">No input event yet</p>
+<button type="button" id="add-dynamic">Load next section</button><div id="dynamic"></div><div id="shadow-host"></div>
+</section><button type="submit">Submit test form</button><p id="submit-state">Not submitted</p></form><script src="fixture.js"></script></body></html>

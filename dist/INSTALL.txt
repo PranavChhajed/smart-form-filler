@@ -1,0 +1,29 @@
+SMART FORM FILLER — INSTALL ONCE, USE WITHOUT A SERVER
+
+If you downloaded Smart-Form-Filler-v1.0.0.zip, extract it to a permanent folder.
+If you have the project source, use its dist folder instead.
+
+CHROME
+1. Open chrome://extensions in Chrome.
+2. Turn on Developer mode.
+3. Click Load unpacked.
+4. Select the extracted folder containing manifest.json (or the project's dist).
+5. Open the Extensions menu and pin Smart Form Filler.
+6. Open Smart Form Filler, click Profile, enter details, and Save profile.
+
+MICROSOFT EDGE
+Follow the same steps at edge://extensions.
+
+EVERYDAY USE
+Open any supported website form, click Smart Form Filler, review the proposed
+matches, and click Fill. It never submits the website's form.
+
+ON / OFF
+Use the switch on the Smart Form Filler card at chrome://extensions or
+edge://extensions. Your saved profile stays on this browser when disabled.
+
+No server, terminal, Node.js, GitHub login, subscription, or hosting is needed
+to use the installed extension. Keep the extracted extension folder in place.
+Do not use npm start for everyday use; that command is only a development demo.
+
+Local browser storage is not necessarily encrypted. Only fill websites you trust.

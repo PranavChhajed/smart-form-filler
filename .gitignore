@@ -1,0 +1,6 @@
+node_modules/
+.npm-cache/
+test-results/
+.browser-profile/
+*.zip
+!downloads/Smart-Form-Filler-v1.0.0.zip

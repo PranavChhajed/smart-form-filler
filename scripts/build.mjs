@@ -1,0 +1,10 @@
+import { build } from 'esbuild';
+import { cp, mkdir, readFile } from 'node:fs/promises';
+import { createIcons } from './icons.mjs';
+await mkdir('dist', { recursive: true });
+await cp('extension', 'dist', { recursive: true });
+await createIcons();
+for (const entry of ['popup', 'settings', 'background', 'content']) await build({ entryPoints: [`src/${entry}.js`], bundle: true, outfile: `dist/${entry}.js`, format: entry === 'content' ? 'iife' : 'esm', target: 'chrome120', legalComments: 'none' });
+const manifest = JSON.parse(await readFile('dist/manifest.json', 'utf8'));
+if (manifest.manifest_version !== 3 || JSON.stringify(manifest.permissions) !== JSON.stringify(['activeTab', 'scripting', 'storage']) || manifest.host_permissions || manifest.content_scripts) throw Error('Unexpected manifest permissions');
+console.log('Built dist/ · Manifest V3 validated · activeTab, scripting, storage only');

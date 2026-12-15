@@ -1,0 +1,9 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Smart Form Filler</title><link rel="stylesheet" href="styles.css"></head>
+<body class="popup"><header class="app-header"><div class="brand"><span class="mark" aria-hidden="true">F</span><div><strong>Smart Form Filler</strong><span class="small muted">Your details. Your decision.</span></div></div><button id="settings" class="quiet" title="Open profile settings">Profile</button></header>
+<main><section class="profile-strip"><div><strong id="profile-status">Loading profile…</strong><span id="profile-detail" class="small muted"></span></div><span class="local-pill">Local only</span></section>
+<section class="scan-section"><div><h1>Make the next form easier.</h1><p class="muted">Scan, check the matches, then fill.</p></div><button id="scan" class="primary">Scan page</button></section>
+<div id="status" class="notice" role="status" aria-live="polite">Checking the current page…</div>
+<section id="review" hidden><div class="review-heading"><h2 id="field-count">Detected fields</h2><button class="quiet" id="clear-selection">Exclude all</button></div><p class="small muted" id="excluded"></p><div id="fields" class="field-list"></div></section>
+<div id="empty" class="empty" hidden><strong>No supported fields found</strong><p>Open a form, wait for it to load, and scan again.</p></div>
+</main><footer class="fill-footer"><label class="check-line"><input id="overwrite" type="checkbox">Overwrite fields that already have a value</label><button id="fill" class="primary wide" disabled>Fill form</button><p class="small muted">Fills only what you approve. Never submits the form.</p></footer><script type="module" src="popup.js"></script></body></html>
